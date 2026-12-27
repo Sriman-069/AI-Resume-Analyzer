@@ -1,4 +1,3 @@
-
 import { useNavigate, useParams, Link } from 'react-router';
 import { useEffect, useState } from 'react';
 import { usePuterStore } from '~/lib/puter';
@@ -18,7 +17,6 @@ const Resume = () => {
   const { auth, isLoading, fs, kv } = usePuterStore();
   const { id } = useParams();
   const navigate = useNavigate();
-
   const [imageUrl, setImageUrl] = useState('');
   const [resumeUrl, setResumeUrl] = useState('');
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -167,12 +165,10 @@ const Resume = () => {
           ) : feedback ? (
             <div className="flex flex-col gap-8 animate-in fade-in duration-1000">
               <Summary feedback={feedback} />
-
               <ATS
                 score={feedback.ATS?.score || 0}
-                suggestions={feedback.ATS?.tips || []}
+                suggestions={feedback.ATS.tips || []}
               />
-
               <Details feedback={feedback} />
             </div>
           ) : (
